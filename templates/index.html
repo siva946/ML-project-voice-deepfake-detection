@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Voice DeepFake Detection{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1><i class="fas fa-shield-alt"></i> Welcome to Voice DeepFake Detection</h1>
+  <p>
+    This project helps identify whether a given audio file is 
+    <strong>Genuine</strong> or a <strong>DeepFake</strong> voice 
+    using Machine Learning and advanced audio processing techniques.
+  </p>
+
+  {% if 'username' in session %}
+    <p style="color: #48bb78; font-size: 18px; margin-top: 25px;">
+      <i class="fas fa-check-circle"></i> You are logged in as <b>{{ session['username'] }}</b>.
+    </p>
+    <a href="{{ url_for('upload') }}" class="btn"><i class="fas fa-upload"></i> Upload & Analyze Audio</a>
+  {% else %}
+    <p style="color: #f56565; font-size: 18px; margin-top: 25px;">
+      <i class="fas fa-info-circle"></i> Please login or register to start using the system.
+    </p>
+    <a href="{{ url_for('login') }}" class="btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+    <a href="{{ url_for('register') }}" class="btn"><i class="fas fa-user-plus"></i> Register</a>
+  {% endif %}
+</section>
+{% endblock %}

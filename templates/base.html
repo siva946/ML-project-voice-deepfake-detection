@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Voice DeepFake Detection{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="/" class="logo"><i class="fas fa-microphone"></i> VOICE DEEPFAKE DETECTION</a>
+      <ul>
+        <li><a href="/"><i class="fa fa-home"></i> Home</a></li>
+        {% if 'username' in session %}
+          <li><a href="/upload"><i class="fa fa-upload"></i> Upload</a></li>
+          <li><a href="/accuracy"><i class="fa fa-chart-bar"></i> Results</a></li>
+          <li><a href="/logout"><i class="fa fa-sign-out-alt"></i> Logout</a></li>
+        {% else %}
+          <li><a href="/login"><i class="fa fa-sign-in-alt"></i> Login</a></li>
+          <li><a href="/register"><i class="fa fa-user-plus"></i> Register</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  <div class="flash-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p><i class="fa fa-code"></i> © 2025 Voice DeepFake Detection | Machine Learning Project</p>
+  </footer>
+
+  <script>
+    setTimeout(() => {
+      document.querySelectorAll('.flash').forEach(el => {
+        el.style.transition = 'all 0.5s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-20px)';
+        setTimeout(() => el.remove(), 500);
+      });
+    }, 4000);
+  </script>
+</body>
+</html>
